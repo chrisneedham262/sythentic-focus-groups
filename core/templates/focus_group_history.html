@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>📜 Past Runs</h2>
+  {% for run in runs %}
+    <div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
+      <p><strong>{{ run.created_at|date:"Y-m-d H:i" }}</strong></p>
+      <p><strong>Stimulus:</strong> {{ run.stimulus }}</p>
+      <p><strong>Scores:</strong>
+        {% for k, v in run.raw_response.scores.items %}{{ k }}: {{ v }} {% if not forloop.last %}| {% endif %}{% endfor %}
+      </p>
+      <p><strong>Quote:</strong> {{ run.raw_response.quote }}</p>
+    </div>
+  {% empty %}
+    <p>No past runs yet.</p>
+  {% endfor %}
+  <p><a href="{% url 'focus_group' %}">← Back to form</a></p>
+{% endblock %}

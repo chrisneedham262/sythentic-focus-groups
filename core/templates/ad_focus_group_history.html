@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Ad Focus Group History</h2>
+  
+  {% for run in runs %}
+    <div style="border: 1px solid #ddd; padding: 20px; margin: 15px 0; border-radius: 8px; background: #f8f9fa;">
+      <div style="display: flex; justify-content: between; align-items: start; margin-bottom: 10px;">
+        <div>
+          <strong>{{ run.created_at|date:"Y-m-d H:i" }}</strong>
+          <span style="background: #007bff; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; margin-left: 10px;">
+            {{ run.persona.name }}
+          </span>
+        </div>
+        <div style="text-align: right;">
+          <span style="font-size: 1.2em; font-weight: bold; color: #28a745;">{{ run.overall_score }}/5</span>
+        </div>
+      </div>
+      
+      <p><strong>Headline:</strong> "{{ run.stimulus }}"</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0;">
+        <div style="text-align: center; background: white; padding: 10px; border-radius: 4px;">
+          <strong>Clarity</strong><br>{{ run.clarity_score }}/5
+        </div>
+        <div style="text-align: center; background: white; padding: 10px; border-radius: 4px;">
+          <strong>Relevance</strong><br>{{ run.relevance_score }}/5
+        </div>
+        <div style="text-align: center; background: white; padding: 10px; border-radius: 4px;">
+          <strong>Motivation</strong><br>{{ run.motivation_score }}/5
+        </div>
+      </div>
+      
+      <p><strong>Quote:</strong> "{{ run.raw_response.quote }}"</p>
+    </div>
+  {% empty %}
+    <p>No focus group tests yet.</p>
+  {% endfor %}
+  
+  <div style="margin-top: 30px;">
+    <a href="{% url 'ad_focus_group' %}" class="btn btn-primary">Back to Testing</a>
+    <a href="{% url 'ad_focus_group_analytics' %}" class="btn btn-info">View Analytics</a>
+  </div>
+{% endblock %}

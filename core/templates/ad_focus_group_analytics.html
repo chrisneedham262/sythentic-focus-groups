@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Ad Focus Group Analytics</h2>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 20px 0;">
+    <div style="background: #e3f2fd; padding: 20px; border-radius: 8px; text-align: center;">
+      <h3>{{ stats.total_runs }}</h3>
+      <p>Total Tests</p>
+    </div>
+    <div style="background: #e8f5e8; padding: 20px; border-radius: 8px; text-align: center;">
+      <h3>{{ stats.avg_overall|floatformat:1 }}/5</h3>
+      <p>Avg Overall Score</p>
+    </div>
+    <div style="background: #fff3cd; padding: 20px; border-radius: 8px; text-align: center;">
+      <h3>{{ stats.avg_clarity|floatformat:1 }}/5</h3>
+      <p>Avg Clarity</p>
+    </div>
+    <div style="background: #f8d7da; padding: 20px; border-radius: 8px; text-align: center;">
+      <h3>{{ stats.avg_relevance|floatformat:1 }}/5</h3>
+      <p>Avg Relevance</p>
+    </div>
+  </div>
+
+  <h3>Best Performing Headlines</h3>
+  <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+    {% for stimulus in best_stimuli %}
+      <div style="border-bottom: 1px solid #ddd; padding: 15px 0;">
+        <div style="display: flex; justify-content: between; align-items: start;">
+          <div style="flex: 1;">
+            <strong>"{{ stimulus.stimulus }}"</strong>
+            <br><small>{{ stimulus.count }} test{{ stimulus.count|pluralize }}</small>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 1.2em; font-weight: bold; color: #28a745;">
+              {{ stimulus.avg_overall|floatformat:1 }}/5
+            </span>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No data yet.</p>
+    {% endfor %}
+  </div>
+
+  <h3>Performance by Persona</h3>
+  <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+    {% for persona in persona_performance %}
+      <div style="display: flex; justify-content: between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee;">
+        <div>
+          <strong>{{ persona.persona__name }}</strong>
+          <br><small>{{ persona.count }} test{{ persona.count|pluralize }}</small>
+        </div>
+        <div>
+          <span style="font-weight: bold; color: #28a745;">
+            {{ persona.avg_overall|floatformat:1 }}/5
+          </span>
+        </div>
+      </div>
+    {% empty %}
+      <p>No data yet.</p>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top: 30px;">
+    <a href="{% url 'ad_focus_group' %}" class="btn btn-primary">Back to Testing</a>
+    <a href="{% url 'ad_focus_group_history' %}" class="btn btn-secondary">View History</a>
+  </div>
+{% endblock %}

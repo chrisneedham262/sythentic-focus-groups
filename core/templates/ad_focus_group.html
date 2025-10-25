@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Ad Focus Group Testing</h2>
+  <p>Test your headlines with different synthetic personas to see how they perform.</p>
+  
+  <!-- Toggle between single and bulk testing -->
+  <div style="margin-bottom: 20px;">
+    <button onclick="showSingleForm()" id="singleBtn" style="padding: 10px 20px; margin-right: 10px; background: #007bff; color: white; border: none; border-radius: 4px;">Single Headline</button>
+    <button onclick="showBulkForm()" id="bulkBtn" style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 4px;">Bulk Headlines</button>
+  </div>
+
+  <!-- Single headline form -->
+  <div id="singleForm" style="display: block;">
+    <h3>Test Single Headline</h3>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="form_type" value="single">
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Test with Focus Group</button>
+    </form>
+  </div>
+
+  <!-- Bulk headlines form -->
+  <div id="bulkForm" style="display: none;">
+    <h3>Test Multiple Headlines</h3>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="form_type" value="bulk">
+      {{ bulk_form.as_p }}
+      <button type="submit" class="btn btn-success">Test All Headlines</button>
+    </form>
+  </div>
+
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+  {% if errors %}
+    <div style="background: #f8d7da; padding: 15px; border-radius: 6px; margin: 20px 0;">
+      <h4>Errors:</h4>
+      <ul>
+        {% for error in errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <!-- Single result display -->
+  {% if result %}
+    <div style="background: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 8px;">
+      <h3>Focus Group Results</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Overall Score</h4>
+          <div style="font-size: 2em; font-weight: bold; color: #28a745;">{{ result.overall }}/5</div>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Clarity</h4>
+          <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.scores.clarity }}/5</div>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Relevance</h4>
+          <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.scores.relevance }}/5</div>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Motivation</h4>
+          <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.scores.motivation }}/5</div>
+        </div>
+      </div>
+
+      <h4>Detailed Feedback:</h4>
+      <ul>
+        {% for key, reason in result.reasons.items %}
+          <li><strong>{{ key|title }}:</strong> {{ reason }}</li>
+        {% endfor %}
+      </ul>
+
+      <h4>Improvement Suggestions:</h4>
+      <ul>
+        {% for edit in result.edits %}
+          <li>{{ edit }}</li>
+        {% endfor %}
+      </ul>
+
+      <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 15px;">
+        <p><strong>Persona Quote:</strong> "{{ result.quote }}"</p>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- Bulk results display -->
+  {% if results %}
+    <div style="margin-top: 30px;">
+      <h3>Bulk Test Results</h3>
+      {% for result in results %}
+        <div style="border: 1px solid #ddd; padding: 20px; margin: 15px 0; border-radius: 8px; background: #f8f9fa;">
+          <h4>"{{ result.headline }}"</h4>
+          
+          {% if result.success %}
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 15px 0;">
+              <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+                <h5 style="margin: 0; color: #007bff;">Overall</h5>
+                <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.result.overall }}/5</div>
+              </div>
+              <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+                <h5 style="margin: 0; color: #007bff;">Clarity</h5>
+                <div style="font-size: 1.2em; font-weight: bold; color: #28a745;">{{ result.result.scores.clarity }}/5</div>
+              </div>
+              <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+                <h5 style="margin: 0; color: #007bff;">Relevance</h5>
+                <div style="font-size: 1.2em; font-weight: bold; color: #28a745;">{{ result.result.scores.relevance }}/5</div>
+              </div>
+              <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+                <h5 style="margin: 0; color: #007bff;">Motivation</h5>
+                <div style="font-size: 1.2em; font-weight: bold; color: #28a745;">{{ result.result.scores.motivation }}/5</div>
+              </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 15px;">
+              <p><strong>Quote:</strong> "{{ result.result.quote }}"</p>
+            </div>
+          {% else %}
+            <div style="background: #f8d7da; padding: 15px; border-radius: 6px;">
+              <p><strong>Error:</strong> {{ result.error }}</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div style="margin-top: 30px;">
+    <a href="{% url 'ad_focus_group_history' %}" class="btn btn-secondary">View History</a>
+    <a href="{% url 'ad_focus_group_analytics' %}" class="btn btn-info">View Analytics</a>
+  </div>
+
+  <script>
+    function showSingleForm() {
+      document.getElementById('singleForm').style.display = 'block';
+      document.getElementById('bulkForm').style.display = 'none';
+      document.getElementById('singleBtn').style.background = '#007bff';
+      document.getElementById('bulkBtn').style.background = '#6c757d';
+    }
+    
+    function showBulkForm() {
+      document.getElementById('singleForm').style.display = 'none';
+      document.getElementById('bulkForm').style.display = 'block';
+      document.getElementById('singleBtn').style.background = '#6c757d';
+      document.getElementById('bulkBtn').style.background = '#007bff';
+    }
+  </script>
+{% endblock %}

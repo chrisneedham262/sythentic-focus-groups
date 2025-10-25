@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>🧪 Enhanced Focus Group Testing</h2>
+  <p>Test your content with AI personas in specific contexts to get targeted feedback.</p>
+  
+  <form method="post" id="focusForm">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Test with Focus Group</button>
+  </form>
+
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+
+  {% if result %}
+    <div style="background: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 8px;">
+      <h3>🎯 Focus Group Results</h3>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Overall Score</h4>
+          <div style="font-size: 2em; font-weight: bold; color: #28a745;">{{ result.overall }}/5</div>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Clarity</h4>
+          <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.scores.clarity }}/5</div>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Relevance</h4>
+          <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.scores.relevance }}/5</div>
+        </div>
+        <div style="background: white; padding: 15px; border-radius: 6px; text-align: center;">
+          <h4 style="margin: 0; color: #007bff;">Motivation</h4>
+          <div style="font-size: 1.5em; font-weight: bold; color: #28a745;">{{ result.scores.motivation }}/5</div>
+        </div>
+      </div>
+
+      <h4>📝 Detailed Feedback:</h4>
+      <ul>
+        {% for key, reason in result.reasons.items %}
+          <li><strong>{{ key|title }}:</strong> {{ reason }}</li>
+        {% endfor %}
+      </ul>
+
+      <h4>💡 Improvement Suggestions:</h4>
+      <ul>
+        {% for edit in result.edits %}
+          <li>{{ edit }}</li>
+        {% endfor %}
+      </ul>
+
+      <div style="background: #e3f2fd; padding: 15px; border-radius: 6px; margin-top: 15px;">
+        <p><strong>🗣️ Persona Quote:</strong> "{{ result.quote }}"</p>
+      </div>
+    </div>
+  {% endif %}
+
+  <div style="margin-top: 30px;">
+    <a href="{% url 'focus_group_history' %}" class="btn btn-secondary">View History</a>
+    <a href="{% url 'ad_focus_group' %}" class="btn btn-info">→ Try Ad Focus Group (Multiple Personas)</a>
+  </div>
+
+  <script>
+    // Show/hide custom environment field
+    document.getElementById('id_environment').addEventListener('change', function() {
+      const customField = document.getElementById('id_custom_environment');
+      const customFieldContainer = customField.closest('.form-group') || customField.parentElement;
+      
+      if (this.value === 'custom') {
+        customField.style.display = 'block';
+        customField.required = true;
+      } else {
+        customField.style.display = 'none';
+        customField.required = false;
+        customField.value = '';
+      }
+    });
+  </script>
+{% endblock %}

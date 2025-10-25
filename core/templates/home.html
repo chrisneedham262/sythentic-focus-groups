@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; max-width: 800px; margin: 0 auto;">
+  <h1 style="color: #2c3e50; margin-bottom: 30px;">🧪 Synthetic Focus Groups</h1>
+  <p style="font-size: 1.2em; color: #666; margin-bottom: 40px;">
+    Test your content with AI-powered focus groups to get instant feedback and insights.
+  </p>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0;">
+    
+    <!-- Original Focus Group -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+      <h2 style="margin: 0 0 15px 0; font-size: 1.5em;">📝 Content Focus Group</h2>
+      <p style="margin: 0 0 20px 0; opacity: 0.9;">Test any content with a single AI persona to get detailed feedback and suggestions.</p>
+      <a href="{% url 'focus_group' %}" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+        Start Testing →
+      </a>
+    </div>
+    
+    <!-- Ad Focus Group -->
+    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+      <h2 style="margin: 0 0 15px 0; font-size: 1.5em;">🎯 Ad Focus Group</h2>
+      <p style="margin: 0 0 20px 0; opacity: 0.9;">Test headlines and ads with multiple personas to see performance across different audiences.</p>
+      <a href="{% url 'ad_focus_group' %}" style="background: rgba(255,255,255,0.2); color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; border: 1px solid rgba(255,255,255,0.3); transition: all 0.3s ease;">
+        Start Testing →
+      </a>
+    </div>
+    
+  </div>
+  
+  <div style="background: #f8f9fa; padding: 30px; border-radius: 12px; margin: 40px 0; text-align: left;">
+    <h3 style="color: #2c3e50; margin-top: 0;">🚀 Features</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+      <div>
+        <h4 style="color: #667eea; margin: 0 0 10px 0;">Content Focus Group</h4>
+        <ul style="margin: 0; padding-left: 20px; color: #666;">
+          <li>Single AI persona feedback</li>
+          <li>Detailed content analysis</li>
+          <li>Improvement suggestions</li>
+          <li>Content history tracking</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color: #f5576c; margin: 0 0 10px 0;">Ad Focus Group</h4>
+        <ul style="margin: 0; padding-left: 20px; color: #666;">
+          <li>Multiple persona testing</li>
+          <li>Performance analytics</li>
+          <li>Headline optimization</li>
+          <li>Audience insights</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div style="margin-top: 40px; padding: 20px; background: #e3f2fd; border-radius: 8px;">
+    <p style="margin: 0; color: #1976d2;">
+      <strong>💡 Tip:</strong> Use Content Focus Group for detailed feedback on any content, and Ad Focus Group for testing headlines and ads with multiple audience personas.
+    </p>
+  </div>
+</div>
+{% endblock %}
